@@ -183,3 +183,9 @@
 | **反向穩定 harness** | 輸出前自檢閘門(E)、fail-safe 預設(A)、交叉檢查不信自我申報(A)、有界 fallback 消死鎖(D、二階#2#4) |
 | **最低變異** | 決策點就地給決定性程序(B、D)、第五步拆不變式/可覆寫(E)、精簡路徑降偷工誘因(E) |
 | **跨模型遵守** | 關鍵規則就地重申不放檔尾(全)、Pattern 名稱鎖詞彙表(B、G)、範例與規則逐項對齊(C)、自檢改結構比對(E) |
+
+## 2026-12-01
+
+- Synchronize the operational-loop v2 design contract as a bounded supplement.
+- Preserve the existing Q3, human approval, prompt-loop and four-output-block contracts.
+- Extend maintainer validation; no runtime installation or scheduler changes.
