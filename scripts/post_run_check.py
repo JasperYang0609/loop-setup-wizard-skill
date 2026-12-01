@@ -48,6 +48,15 @@ def main() -> int:
     yaml = re.search(r"^---\nname:\s*loop-setup-wizard\ndescription:.+?\n---", text, re.S | re.M)
     record("frontmatter valid", yaml is not None)
 
+    reference = ROOT / "references/operational-loop-v2.md"
+    record("operational supplement linked", "references/operational-loop-v2.md" in text)
+    contract = reference.read_text(encoding="utf-8") if reference.exists() else ""
+    for section in ["Trigger contract", "Durable state contract", "Action contract", "Failure contract", "Observability contract", "Eval contract", "Improvement contract"]:
+        record("operational " + section, "### " + section in contract)
+    record("no runtime claim without evidence", "DRAFT | CANARY_READY | BLOCKED | OPERATIONAL" in contract and "不可用一段 prompt 冒充 production runtime" in contract)
+    record("approval preserved in both contracts", "高風險 action 一律保留人工批准" in contract and "不取代既有 Q3" in text)
+    record("no feature or gate removal", "五題" in text and "四區塊" in text and "Q3 永不代答" in text)
+
     failed = [row for row in results if not row[1]]
     for name, ok, detail in results:
         print(f"{'PASS' if ok else 'FAIL'} {name}{' - ' + detail if detail and not ok else ''}")
